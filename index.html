@@ -1,0 +1,499 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>2027 Student Opportunity Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout concept: a departure board — programs leave on fixed dates, sorted by how soon you lose the chance. */
+  :root{
+    --bg:#F6F8FB; --surface:#FFFFFF; --surface-2:#F0F3F8;
+    --ink:#101A2B; --ink-2:#56627B; --line:#E1E7F0;
+    --accent:#1A4FA0; --signal:#BE4A12;
+    --free-fg:#0A6B45; --free-bg:#D7F1E4;
+    --paid-fg:#154099; --paid-bg:#D9E6FD;
+    --fee-fg:#8A4B07;  --fee-bg:#FBEBCC;
+    --hot-fg:#A4201A;  --hot-bg:#FADCD8;
+    --chip-bg:#E7EBF3; --chip-fg:#3A465C;
+    --shadow:0 1px 2px rgba(16,26,43,.06), 0 6px 18px -12px rgba(16,26,43,.28);
+    --display:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B1220; --surface:#141D2F; --surface-2:#1B2538;
+      --ink:#EDF1F8; --ink-2:#9BA9C0; --line:#263149;
+      --accent:#86ABEA; --signal:#F28B4C;
+      --free-fg:#7FDDB2; --free-bg:#12382A;
+      --paid-fg:#A3C6FF; --paid-bg:#152646;
+      --fee-fg:#F2BC6E;  --fee-bg:#3C2B11;
+      --hot-fg:#FF9E92;  --hot-bg:#46191A;
+      --chip-bg:#223048; --chip-fg:#C3CFE3;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px -12px rgba(0,0,0,.7);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B1220; --surface:#141D2F; --surface-2:#1B2538;
+    --ink:#EDF1F8; --ink-2:#9BA9C0; --line:#263149;
+    --accent:#86ABEA; --signal:#F28B4C;
+    --free-fg:#7FDDB2; --free-bg:#12382A;
+    --paid-fg:#A3C6FF; --paid-bg:#152646;
+    --fee-fg:#F2BC6E;  --fee-bg:#3C2B11;
+    --hot-fg:#FF9E92;  --hot-bg:#46191A;
+    --chip-bg:#223048; --chip-fg:#C3CFE3;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px -12px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--body); line-height:1.5;
+    margin:0; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:900px; margin:0 auto;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+    padding-block:0 56px;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast{ padding-block:30px 20px; }
+  .kicker{
+    font-family:var(--display); font-size:11px; font-weight:700;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--signal);
+  }
+  h1{
+    font-family:var(--display); font-weight:700; letter-spacing:-.02em;
+    font-size:clamp(28px,6.4vw,42px); line-height:1.08; margin:8px 0 0;
+    text-wrap:balance;
+  }
+  .lede{ color:var(--ink-2); font-size:15px; margin-top:10px; max-width:60ch; }
+  .lede b{ color:var(--ink); font-weight:600; }
+
+  /* ---------- filters ---------- */
+  .filters{
+    position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:var(--bg); border-bottom:1px solid var(--line);
+    padding-block:12px; margin-bottom:18px;
+  }
+  .frow{ display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+  .frow + .frow{ margin-top:8px; }
+  .flabel{
+    font-family:var(--display); font-size:10px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2);
+    min-width:46px;
+  }
+  .chip{
+    font:600 13px/1 var(--body); color:var(--chip-fg); background:var(--chip-bg);
+    border:1px solid transparent; border-radius:999px; padding:8px 13px;
+    cursor:pointer; transition:.15s;
+  }
+  .chip:hover{ filter:brightness(.96) }
+  .chip[aria-pressed="true"]{ background:var(--accent); color:#fff; }
+  .chip:focus-visible{ outline:2px solid var(--signal); outline-offset:2px }
+  .count{ font-size:13px; color:var(--ink-2); margin-top:10px; }
+  .count b{ color:var(--ink); font-family:var(--display); font-variant-numeric:tabular-nums }
+
+  /* ---------- cards ---------- */
+  .list{ display:flex; flex-direction:column; gap:12px; }
+  .card{
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:12px; padding:16px 17px; box-shadow:var(--shadow);
+  }
+  .card.hot{ border-color:var(--hot-fg); }
+  .card.closed{ opacity:.55; }
+
+  .top{ display:flex; gap:14px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+  .name{
+    font-family:var(--display); font-weight:600; font-size:18px;
+    line-height:1.22; letter-spacing:-.012em; margin:0; min-width:0; flex:1 1 230px;
+  }
+  .org{ font-size:12.5px; color:var(--ink-2); margin-top:3px; }
+
+  .when{ text-align:right; flex:0 0 auto; }
+  .date{
+    font-family:var(--display); font-weight:700; font-size:16px;
+    color:var(--signal); font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+  .left{
+    display:inline-block; margin-top:4px; font:700 11px/1 var(--body);
+    letter-spacing:.04em; text-transform:uppercase; padding:4px 8px; border-radius:5px;
+    background:var(--chip-bg); color:var(--chip-fg); white-space:nowrap;
+  }
+  .left.hot{ background:var(--hot-bg); color:var(--hot-fg); }
+
+  .tags{ display:flex; flex-wrap:wrap; gap:5px; margin-top:11px; }
+  .tag{
+    font:700 10.5px/1 var(--body); letter-spacing:.05em; text-transform:uppercase;
+    padding:4px 8px; border-radius:5px; white-space:nowrap;
+  }
+  .t-free{background:var(--free-bg); color:var(--free-fg)}
+  .t-paid{background:var(--paid-bg); color:var(--paid-fg)}
+  .t-fee {background:var(--fee-bg);  color:var(--fee-fg)}
+  .t-plain{background:var(--chip-bg); color:var(--chip-fg)}
+
+  .body{ margin-top:13px; display:flex; flex-direction:column; gap:9px; }
+  .fld{ font-size:14px; }
+  .fld .h{
+    font-family:var(--display); font-size:10px; font-weight:700;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2);
+    display:block; margin-bottom:2px;
+  }
+  .fld b{ font-weight:600 }
+  .warnbox{
+    background:var(--hot-bg); color:var(--hot-fg);
+    border-radius:8px; padding:9px 11px; font-size:13.5px; font-weight:500;
+  }
+  .warnbox b{ font-weight:700 }
+
+  .go{
+    display:inline-flex; align-items:center; gap:7px; margin-top:13px;
+    font:600 14px/1 var(--body); text-decoration:none;
+    background:var(--accent); color:#fff; padding:11px 16px; border-radius:8px;
+  }
+  .go:hover{ filter:brightness(1.08) }
+  .go:focus-visible{ outline:2px solid var(--signal); outline-offset:2px }
+  .go .ar{ font-size:16px; line-height:1 }
+  .go.muted{ background:var(--chip-bg); color:var(--chip-fg) }
+
+  .empty{
+    text-align:center; padding:46px 16px; color:var(--ink-2);
+    background:var(--surface); border:1px dashed var(--line); border-radius:12px;
+  }
+
+  .foot{
+    margin-top:26px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--ink-2);
+  }
+  @media (max-width:430px){
+    .when{ text-align:left; }
+    .card{ padding:14px 14px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker">Free &amp; paid programs · 2026–2027</div>
+    <h1>Opportunity Board</h1>
+    <p class="lede">Every program here is <b>free or pays you</b>, except one that's clearly marked. Filter by your grade, check the deadline, and tap through to apply. <b>Always read "Before you apply"</b> — that's where the rules that disqualify people live.</p>
+  </header>
+
+  <div class="filters">
+    <div class="frow" role="group" aria-label="Filter by grade">
+      <span class="flabel">Grade</span>
+      <button class="chip" data-g="all" aria-pressed="true">All</button>
+      <button class="chip" data-g="9"  aria-pressed="false">9th</button>
+      <button class="chip" data-g="10" aria-pressed="false">10th</button>
+      <button class="chip" data-g="11" aria-pressed="false">11th</button>
+      <button class="chip" data-g="12" aria-pressed="false">12th</button>
+    </div>
+    <div class="frow" role="group" aria-label="Filter by cost and place">
+      <span class="flabel">Show</span>
+      <button class="chip" data-f="all"  aria-pressed="true">Everything</button>
+      <button class="chip" data-f="paid" aria-pressed="false">Pays me</button>
+      <button class="chip" data-f="free" aria-pressed="false">Free</button>
+      <button class="chip" data-f="houston" aria-pressed="false">Stay in Houston</button>
+      <button class="chip" data-f="texas" aria-pressed="false">In Texas</button>
+      <button class="chip" data-f="open"  aria-pressed="false">Open now</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <main class="list" id="list"></main>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var P = [
+    { n:"Texas Aerospace Scholars — Senior Experience", o:"NASA Johnson Space Center",
+      d:"2026-12-04", g:[12], cost:"free", place:"texas", loc:"Online + Houston, TX",
+      who:"Texas high school seniors who are U.S. citizens. You have to turn 18 by July 17, 2027 to attend the residential week.",
+      get:"A free NASA online course from January to March, a virtual team challenge, and — if your team places — a week living at Johnson Space Center, July 18–23, 2027.",
+      need:"Apply through NASA STEM Gateway with your Texas transcript and a short “Expression of Interest” essay.",
+      u:"https://www.nasa.gov/learning-resources/texas-aerospace-scholars/tas-senior-experience/" },
+
+    { n:"LEDA Scholars Program", o:"Leadership Enterprise for a Diverse America",
+      d:"2026-12-09", g:[11], cost:"free", place:"national", loc:"Princeton, NJ & New Haven, CT",
+      who:"Juniors at a U.S. <b>public</b> high school graduating in 2028. You need to be a U.S. citizen or permanent resident, have an unweighted GPA of 3.5 or higher, and have household income of $90,000 or below.",
+      get:"Five free weeks at Princeton and Yale the summer after junior year, then college counseling all through senior year. Room, board and travel are paid — and LEDA also pays your college application and testing fees.",
+      need:"Part I is due Dec 9. If you move forward, Part II is due in late February and finalist interviews are in March. At a private school with low or no tuition? Email them to check if you qualify.",
+      u:"https://ledascholars.org/our-program/leda-scholars-program/recruitment-admissions/apply/" },
+
+    { n:"Controller for a Day", o:"Office of the Houston City Controller",
+      d:"2026-12-18", g:[11,12], cost:"free", place:"houston", loc:"Houston, TX",
+      who:"Juniors and seniors at <b>Aldine ISD, Alief ISD or Houston ISD</b> who live inside Houston city limits. You need good academic standing and a 95% attendance record.",
+      get:"A day shadowing the Houston City Controller in February 2027, a prize package, and recognition from his office. Only 2–4 students are chosen.",
+      warn:"This takes <b>two separate submissions.</b> The 250-word essay goes through the online form, and a <b>1-minute video has to be emailed to michael.webb@houstontx.gov</b>. The form by itself is not a complete application.",
+      need:"Wear business casual or business attire in your video. You can use AI to brainstorm, but the essay has to be written by you.",
+      u:"https://tinyurl.com/4c2x3kca" },
+
+    { n:"King Foundation Summer Program in Biomedical Sciences", o:"MD Anderson Cancer Center",
+      d:"2027-01-13", g:[12], cost:"paid", pay:"$7,200", place:"houston", loc:"Houston, TX",
+      who:"Texas seniors who turn <b>18 before the program starts</b> and are <b>already accepted to a college</b> for fall 2027. U.S. citizen, permanent resident or work-eligible visa holder.",
+      get:"Ten weeks of paid lab research at MD Anderson, June 7 – Aug 13, 2027, working with a faculty mentor. The stipend is $7,200, or $6,480 if you start June 14.",
+      warn:"Only <b>6 students</b> are picked. The stipend is <b>taxed</b>, and you have to arrange your own housing and transportation — plan for that before you count on the money.",
+      u:"https://www.mdanderson.org/education-training/research-training/early-career-pathway-programs/summer-research-programs/programs/high-school-summer-program.html" },
+
+    { n:"Princeton Summer Journalism Program", o:"Princeton University",
+      d:"2027-01-25", g:[11], cost:"free", place:"national", loc:"Princeton, NJ + online",
+      who:"Juniors at a U.S. high school with an unweighted GPA of 3.5+, who meet <b>one</b> of these: family income under $65,000, you qualify for free or reduced lunch, or you qualify for an SAT/ACT fee waiver. <b>First-generation students get priority.</b>",
+      get:"Online journalism classes in June and July, then 10 days living at Princeton. You tour The New York Times, CNN and Bloomberg, cover real events, and publish your own newspaper — plus you get a personal college advisor for the whole year.",
+      need:"Flights or ground travel, housing, meals and equipment are all paid for. Three recommendations required, at least two from teachers.",
+      u:"https://psjp.princeton.edu/" },
+
+    { n:"Summer High School Research Internship", o:"Houston Methodist Academic Institute",
+      d:"2027-01-29", g:[11,12], cost:"paid", place:"houston", loc:"Texas Medical Center, Houston",
+      who:"Juniors and seniors who turn <b>16 by June 1, 2027</b> and have a <b>3.5 GPA</b> or higher.",
+      get:"A paid 10-week research internship, June 1 – Aug 6, 2027, working with Houston Methodist faculty in the Texas Medical Center. You present a poster at the closing symposium.",
+      need:"Two essays, two recommendations, a transcript with your fall 2026 grades, and a resume. If your school year ends after June 1, they can start you late — just ask.",
+      u:"https://www.houstonmethodist.org/academic-institute/education/research/summer-internship-program/highschoolresearchinternship/" },
+
+    { n:"MITES Summer & MITES Semester", o:"Massachusetts Institute of Technology",
+      d:"2027-02-01", g:[11], cost:"free", place:"national", loc:"Cambridge, MA / online",
+      who:"<b>11th graders only</b> — not sophomores. You must be a U.S. citizen or a permanent resident with a green card; <b>a visa does not qualify</b>. Public, private and homeschool students are all eligible. No minimum GPA and test scores are optional.",
+      get:"MITES Summer is six weeks living at MIT taking five courses. MITES Semester is six months online. <b>One application covers both</b> and they encourage you to pick both — you'll be admitted to one.",
+      need:"Three recommenders: a math or science teacher, a humanities teacher, and your counselor. Your part is due Feb 1 at 11:59 PM Pacific; theirs is due Feb 15. Ask them in December.",
+      u:"https://mites.mit.edu/" },
+
+    { n:"Summer Academy for Math and Science (SAMS)", o:"Carnegie Mellon University",
+      d:"2027-02-01", g:[11], cost:"free", place:"national", loc:"Pittsburgh, PA",
+      who:"11th graders who are at least <b>16 when the program starts</b> and are U.S. citizens or permanent residents.",
+      get:"Six weeks of STEM coursework and research at Carnegie Mellon, June 26 – Aug 7, 2027, plus a required virtual kickoff June 21–22. Fully funded — you pay only your travel to Pittsburgh.",
+      need:"You submit financial documentation with the application. There's no option to pay your way in. Decisions come out April 1.",
+      u:"https://www.cmu.edu/pre-college/academic-programs/sams.html" },
+
+    { n:"Subiendo: The Academy for Rising Leaders", o:"UT Austin · McCombs School of Business",
+      d:"2027-02-01", g:[11], cost:"free", place:"texas", loc:"Austin, TX",
+      who:"Current <b>Texas</b> high school juniors.",
+      get:"Five days at UT Austin, June 13–17, 2027 — leadership workshops, a case competition, keynote speakers and UT student mentors. Housing, meals <b>and your travel</b> are all covered.",
+      need:"Two essays, a transcript, your activities, a recommendation letter and a resume. Supplemental materials are due Feb 8. Subiendo is the only McCombs program that pays for your travel.",
+      u:"https://www.mccombs.utexas.edu/undergraduate/subiendo/" },
+
+    { n:"McCombs Future Executive Academy", o:"UT Austin · McCombs School of Business",
+      d:"2027-02-01", g:[11], cost:"free", place:"texas", loc:"Austin, TX",
+      who:"Current Texas high school juniors.",
+      get:"Six days at UT Austin, June 6–11, 2027, exploring the different fields inside business when you're not sure which one fits. Classes, food and housing are covered.",
+      need:"Same application portal as Subiendo, so you can apply to both in one sitting. You pay your own travel to Austin.",
+      u:"https://www.mccombs.utexas.edu/undergraduate-programs/bba/academics/summer-high-school-programs/" },
+
+    { n:"DYNAMC — Accounting Majors & Careers", o:"UT Austin · McCombs School of Business",
+      d:"2027-02-01", g:[10,11], cost:"free", place:"texas", loc:"Austin, TX",
+      who:"Texas high school <b>sophomores and juniors</b> — the only McCombs program open to sophomores.",
+      get:"Six days at UT Austin, June 20–25, 2027, on accounting majors and careers, run with EY. Classes, food and housing are covered.",
+      need:"Same portal as Subiendo and MFEA. You pay your own travel to Austin.",
+      u:"https://www.mccombs.utexas.edu/undergraduate-programs/bba/academics/summer-high-school-programs/" },
+
+    { n:"Anson L. Clark Scholars Program", o:"Texas Tech University",
+      d:"2027-02-15", g:[11], cost:"paid", pay:"$750 + housing", place:"texas", loc:"Lubbock, TX",
+      who:"Rising seniors and recent graduates who are at least <b>17 by the start date</b>, graduating in 2027 or 2028. They don't make exceptions.",
+      get:"Seven weeks of real research with a Texas Tech professor, June 20 – Aug 5, 2027. Housing and meals are free and you get a <b>$750 stipend</b> when you finish your research report. Only 12 students are chosen.",
+      need:"There is a <b>$25 application fee</b> and travel isn't covered. The application opens January 2.",
+      u:"https://www.depts.ttu.edu/clarkscholars/" },
+
+    { n:"Iacocca Global Leadership Intensive", o:"Lehigh University",
+      d:"2027-02-15", g:[10,11], cost:"fee", pay:"$7,400 · aid available", place:"national", loc:"Bethlehem, PA",
+      who:"Students graduating in 2028 or 2029 who are <b>15 to 17 for the whole program</b> (July 11–31, 2027). It's fully residential — you can't leave for other commitments.",
+      get:"Three weeks at Lehigh on business and entrepreneurship or health and innovation, with field trips to New York City and Philadelphia and a client project.",
+      warn:"This one <b>costs $7,400</b> — but a <b>limited number of scholarships</b> are awarded each year, and they can be <b>partial or full</b>. Aid is only available to students who apply by the <b>Feb 15 priority deadline</b>, so if cost is a barrier, apply by then and say yes to the financial assistance question on the form. Don't rule this out over the price without asking.",
+      need:"A resume, a one-page “Who Am I” essay, a 3-minute video, and three recommenders: your English teacher, your counselor, and either a business/social studies teacher or a science teacher depending on your track.",
+      u:"https://global.lehigh.edu/igli" },
+
+    { n:"Caminos al Futuro", o:"George Washington University · Cisneros Institute",
+      d:"2027-02-28", g:[11], cost:"free", place:"national", loc:"Washington, DC",
+      who:"Juniors who live in the U.S. — <b>any citizenship or immigration status</b>. You must be able to take a college-level course in English, and you have to be <b>under 18 on the last day of the program</b>. There's no GPA minimum.",
+      get:"Three weeks at George Washington University, June 28 – July 16, 2027, studying the social, economic and political life of the Latino community. You earn <b>3 college credits</b>, build a community project, and visit Congress and federal agencies. Travel and housing are paid.",
+      need:"Three short essays and a recommendation from a teacher or counselor. The $50 application fee is waived for Caminos applicants. Finishing the program also puts you up for consideration as a GW Cisneros Scholar.",
+      u:"https://cisneros.columbian.gwu.edu/caminos-al-futuro" },
+
+    { n:"Future Latino Leaders Summer Law Camp", o:"Hispanic National Bar Foundation",
+      d:"2027-03-01", g:[9,10,11,12], cost:"free", place:"national", loc:"Washington, DC",
+      who:"Any high school student in good standing, <b>grades 9 through 12</b>. You need proof of citizenship, permanent residency, a U.S. visa or other immigration authorization to get into government buildings, plus a <b>valid REAL ID</b>.",
+      get:"A week in Washington, D.C., July 18–25, 2027 — a mock trial at D.C. Superior Court, visits to the Supreme Court and federal agencies, and law school admissions workshops.",
+      need:"An essay you write yourself (12-pt Times New Roman, double-spaced, 1–2 pages), two recommendation letters, a resume, a certified transcript, a headshot and a scan of your REAL ID. Incomplete applications aren't reviewed.",
+      warn:"Everything is covered <b>except travel to D.C.</b> You can request a need-based transportation scholarship — ask for it when you apply, not after.",
+      u:"https://apply.hnbf.org/students/" },
+
+    { n:"College Prep Scholars Program", o:"QuestBridge",
+      d:"2027-03-24", dnote:"Late March — 2027 date not posted yet", g:[11], cost:"free", place:"national", loc:"Online · nationwide",
+      who:"<b>Any high school junior attending school in the U.S., no matter your citizenship status.</b> They look for mostly A's in the hardest classes your school offers and household income under roughly $65,000 for a family of four — but there are no hard cutoffs and every application is read as a whole.",
+      get:"Free summer programs at schools like Stanford, Yale, Emory and UChicago with travel, tuition and housing paid. Up to $1,000 for a laptop, free campus visits, essay feedback, and an admissions conference. It also sets you up for the National College Match senior year — <b>full four-year scholarships at 55 colleges</b>.",
+      need:"Nearly 3,900 juniors were selected in 2026, so your odds here are better than almost anything else on this board. The application opens in early February; last year it closed March 24. Check the site for this year's exact date.",
+      u:"https://www.questbridge.org/apply-to-college/programs/college-prep-scholars-program" },
+
+    { n:"Welch Summer Scholar Program", o:"The Welch Foundation",
+      d:"2027-03-29", g:[10,11], cost:"free", place:"texas", loc:"6 Texas campuses incl. U of H",
+      who:"<b>Sophomores and juniors</b> at a Texas high school. You can't have done the program before.",
+      get:"Five weeks living on a Texas campus doing chemistry research one-on-one with a professor, May 30 – July 2, 2027. Housing, meals and lab costs are all covered. Sites include the <b>University of Houston</b>, UT Austin, UT Arlington, UT Dallas, Texas A&amp;M and Texas Tech.",
+      need:"A 250+ word essay as a PDF, your PSAT/SAT/ACT scores, two recommendations (not from family), and a transcript. The deadline is 10:59 PM on March 29 and they never extend it.",
+      u:"https://www.wssptx.org/" },
+
+    { n:"Genesys Works Houston", o:"Genesys Works",
+      d:null, status:"Apply now", open:true, g:[11], cost:"paid", pay:"$10,000–$15,000", place:"houston", loc:"Houston, TX",
+      who:"Juniors at a <b>partner school</b> who are on track to graduate and authorized to work in the U.S. Check with your counselor that your campus is a partner.",
+      get:"Eight weeks of free tech and professional training next summer, then a <b>paid internship at a Houston company all through senior year</b>. Most students earn $10,000–$15,000.",
+      warn:"Apply <b>now</b>, in fall or winter of junior year — not in the spring. One thing to sort out first: you need a lighter senior-year class schedule to fit 20 hours a week of work, so talk to your counselor if you're on a dual-credit or associate degree track.",
+      u:"https://genesysworks.org/locations/houston/" },
+
+    { n:"Youth Leadership Institute", o:"Hispanic Scholarship Fund",
+      d:null, status:"Date not posted", open:false, g:[11], cost:"free", place:"national", loc:"2 university campuses + online",
+      who:"Juniors of Hispanic heritage (open to students of all races) with an unweighted GPA above 3.0, attending high school in the U.S. or a U.S. territory. You need to be a U.S. citizen, permanent legal resident, or DACA recipient.",
+      get:"Five days on a university campus plus online sessions — college and career workshops, mentors, and scholarship guidance. Housing, meals and materials are free, and HSF pays your round-trip airfare if you need it.",
+      warn:"You have to <b>fully complete the two-day virtual part</b> to be allowed into the in-person week. There are no make-up dates and no exceptions.",
+      need:"The 2027 deadline isn't posted yet. Create a myHSF profile now so you get the email when it opens.",
+      u:"https://www.hsf.net/youth-leadership-institute/" },
+
+    { n:"Kode With Klossy", o:"Kode With Klossy",
+      d:null, status:"Opens February", open:false, g:[9,10,11,12], cost:"free", place:"national", loc:"9 cities + online",
+      who:"High school students. <b>No coding experience needed.</b>",
+      get:"A free coding camp in June, July or August 2027, in one of nine cities or online.",
+      need:"Applications open in February 2027 — set a reminder.",
+      u:"https://www.kodewithklossy.com/camp" },
+
+    { n:"R-STEM Summer Programs", o:"Rice University",
+      d:null, status:"Opens February", open:false, g:[9,10,11], cost:"free", place:"houston", loc:"Houston, TX",
+      who:"Houston-area students, mostly grades 9 through 11.",
+      get:"Several options at Rice, including a <b>paid</b> digital health program for 9th and 10th graders, PULSE for rising 10th and 11th graders, and BYTE! engineering with Arduino.",
+      need:"Summer registration reopens in February 2027. Each program has its own page and requirements.",
+      u:"https://research.rice.edu/rstem" },
+
+    { n:"Texas Aerospace Scholars — Junior Experience", o:"NASA Johnson Space Center",
+      d:null, status:"Opens next summer", open:false, g:[10], cost:"free", place:"texas", loc:"Online + Houston, TX",
+      who:"Texas <b>sophomores</b> — you apply in the fall of your junior year. U.S. citizens only.",
+      get:"A free NASA online course across your junior year, a virtual Moonshot week, and a shot at a residential week at Johnson Space Center.",
+      need:"The window runs from about July through mid-September. Set a reminder for next summer so you don't miss it like this year's juniors did.",
+      u:"https://www.nasa.gov/learning-resources/texas-aerospace-scholars/" }
+  ];
+
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function parse(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function today(){ var n=new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function fmt(dt){ return MON[dt.getMonth()]+" "+dt.getDate()+", "+dt.getFullYear(); }
+  function daysTo(dt){ return Math.round((dt - today())/86400000); }
+
+  var state = { grade:"all", filter:"all" };
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+
+  function esc(s){ return s; } // copy is authored, not user input
+
+  function card(p){
+    var cls = ["card"], days = null, dateHtml = "", leftHtml = "";
+
+    if (p.d){
+      var dt = parse(p.d); days = daysTo(dt);
+      dateHtml = '<div class="date">'+ fmt(dt) +'</div>';
+      if (days < 0){
+        cls.push("closed");
+        leftHtml = '<span class="left">Closed</span>';
+      } else if (days === 0){
+        cls.push("hot");
+        leftHtml = '<span class="left hot">Closes today</span>';
+      } else if (days <= 30){
+        cls.push("hot");
+        leftHtml = '<span class="left hot">'+ days +' day'+(days===1?"":"s")+' left</span>';
+      } else {
+        leftHtml = '<span class="left">'+ days +' days left</span>';
+      }
+      if (p.dnote) leftHtml += '<div class="org" style="margin-top:4px">'+p.dnote+'</div>';
+    } else {
+      dateHtml = '<div class="date">'+ p.status +'</div>';
+      if (p.open) leftHtml = '<span class="left hot">Open now</span>';
+    }
+
+    var costTag = p.cost==="paid" ? '<span class="tag t-paid">Paid'+(p.pay? " · "+p.pay : "")+'</span>'
+               : p.cost==="fee"  ? '<span class="tag t-fee">Costs '+p.pay+'</span>'
+               : '<span class="tag t-free">Free</span>';
+
+    var gradeTxt = p.g.length===4 ? "Grades 9–12"
+                 : p.g.map(function(x){return x+"th";}).join(" & ");
+
+    var rows = "";
+    rows += '<div class="fld"><span class="h">Who can apply</span>'+p.who+'</div>';
+    rows += '<div class="fld"><span class="h">What you get</span>'+p.get+'</div>';
+    if (p.warn) rows += '<div class="warnbox"><b>Before you apply · </b>'+p.warn+'</div>';
+    if (p.need) rows += '<div class="fld"><span class="h">What you need</span>'+p.need+'</div>';
+
+    var btn = (days!==null && days<0)
+      ? '<span class="go muted">Deadline passed</span>'
+      : '<a class="go" href="'+p.u+'" target="_blank" rel="noopener">Open the application <span class="ar">&rarr;</span></a>';
+
+    return '<article class="'+cls.join(" ")+'">'
+      + '<div class="top"><div style="min-width:0;flex:1 1 230px">'
+      +   '<h2 class="name">'+p.n+'</h2><div class="org">'+p.o+'</div></div>'
+      +   '<div class="when">'+dateHtml+leftHtml+'</div></div>'
+      + '<div class="tags">'+costTag
+      +   '<span class="tag t-plain">'+gradeTxt+'</span>'
+      +   '<span class="tag t-plain">'+p.loc+'</span></div>'
+      + '<div class="body">'+rows+'</div>'
+      + btn
+      + '</article>';
+  }
+
+  function sortKey(p){
+    if (!p.d) return p.open ? 1 : 3;            // "apply now" early, "watch" last
+    return daysTo(parse(p.d)) < 0 ? 4 : 2;       // closed to the very bottom
+  }
+
+  function visible(p){
+    if (state.grade !== "all" && p.g.indexOf(+state.grade) === -1) return false;
+    var f = state.filter;
+    if (f === "all") return true;
+    if (f === "paid") return p.cost === "paid";
+    if (f === "free") return p.cost === "free";
+    if (f === "houston") return p.place === "houston";
+    if (f === "texas") return p.place === "houston" || p.place === "texas";
+    if (f === "open") return p.d ? daysTo(parse(p.d)) >= 0 : !!p.open;
+    return true;
+  }
+
+  function render(){
+    var rows = P.filter(visible).slice().sort(function(a,b){
+      var ka = sortKey(a), kb = sortKey(b);
+      if (ka !== kb) return ka - kb;
+      if (a.d && b.d) return parse(a.d) - parse(b.d);
+      return 0;
+    });
+
+    if (!rows.length){
+      listEl.innerHTML = '<div class="empty">Nothing matches those filters yet. Try <b>All</b> grades, or widen the second row.</div>';
+    } else {
+      listEl.innerHTML = rows.map(card).join("");
+    }
+
+    var openNow = rows.filter(function(p){
+      return p.d ? daysTo(parse(p.d)) >= 0 : !!p.open;
+    }).length;
+    countEl.innerHTML = '<b>'+rows.length+'</b> program'+(rows.length===1?"":"s")+' shown · <b>'+openNow+'</b> still open';
+  }
+
+  document.querySelectorAll(".chip").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var isGrade = btn.hasAttribute("data-g");
+      var group = isGrade ? "[data-g]" : "[data-f]";
+      document.querySelectorAll(".chip"+group).forEach(function(b){
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      if (isGrade) state.grade = btn.getAttribute("data-g");
+      else state.filter = btn.getAttribute("data-f");
+      render();
+    });
+  });
+
+  var t = today();
+  document.getElementById("foot").innerHTML =
+    "Every deadline, eligibility rule and link on this page was checked against the program's own website on December 4, 2026. "
+    + "Days-left counts update on their own. Programs do change dates — always confirm on the program's site before you apply. "
+    + "Today is " + fmt(t) + ".";
+
+  render();
+})();
+</script>
+
+</body></html>
