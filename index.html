@@ -227,6 +227,7 @@
   .t-fee {background:var(--fee-bg);  color:var(--fee-fg)}
   .t-plain{background:var(--chip-bg); color:var(--chip-fg)}
   .t-flag{background:transparent; color:var(--ink); border:1px solid var(--line)}
+  .t-unk{background:var(--chip-bg); color:var(--chip-fg); border:1px dashed var(--line)}
 
   .blurb{ margin:12px 0 0; font-size:14.5px; max-width:68ch; }
   .warnbox{
@@ -238,7 +239,7 @@
   details.more{ margin-top:10px; }
   details.more summary{
     display:inline-flex; align-items:center; gap:7px; cursor:pointer; list-style:none;
-    font:600 13.5px/1 var(--body); color:var(--accent); padding:9px 0;
+    font:600 13.5px/1 var(--body); color:var(--accent); padding:14px 0; min-height:44px;
   }
   details.more summary::-webkit-details-marker{ display:none; }
   details.more summary::before{
@@ -305,7 +306,8 @@
     }
     .rail-head h2{ font-family:var(--display); font-size:20px; margin:0; letter-spacing:-.01em; }
     .rail-head button{
-      font:600 14px/1 var(--body); color:var(--accent); background:none; border:0; padding:10px 6px; cursor:pointer;
+      font:600 14px/1 var(--body); color:var(--accent); background:none; border:0;
+      padding:10px 6px; min-height:44px; cursor:pointer;
     }
     .rail-body{
       flex:1 1 auto; overflow-y:auto; min-height:0;
@@ -333,7 +335,7 @@
   <header class="mast">
     <div class="kicker">Free &amp; paid programs · 2026–2027</div>
     <h1>Opportunity Board</h1>
-    <p class="lede">Every program here is <b>free or pays you</b>, except one that's clearly marked. Pick your grade, narrow the list with the filters, and tap through to apply. <b>Always read "Before you apply"</b> — that's where the rules that disqualify people live.</p>
+    <p class="lede">Most programs here are <b>free or pay you</b>. A few cost money and say so on the card, and a few more don’t publish a price — <b>never assume a program is free</b>. Pick your grade, narrow the list with the filters, and tap through to apply. <b>Always read "Before you apply"</b> — that's where the rules that disqualify people live.</p>
   </header>
 
   <div class="bar" id="bar">
@@ -389,7 +391,7 @@
     </section>
   </div>
 
-  <p class="foot">Every deadline, eligibility rule and link on this page was checked against the program’s own website on December 4, 2026. Programs do change dates — always confirm on the program’s site before you apply. Saved programs stay on this device only.<span id="stamp"></span></p>
+  <p class="foot">Every deadline, eligibility rule and link on this page was checked against the program’s own website on December 4, 2026. Nine entries were re-verified against those same sites on December 9, 2026, and the Rice programs were split out and priced from Rice’s own flyer and program pages the same day. Programs do change dates — always confirm on the program’s site before you apply. Saved programs stay on this device only.<span id="stamp"></span></p>
 </div>
 
 <script>
@@ -497,6 +499,13 @@
    need:"A resume, a one-page “Who Am I” essay, a 3-minute video, and three recommenders: your English teacher, your counselor, and either a business/social studies teacher or a science teacher depending on your track.",
    warn:"This one <b>costs $7,400</b> — but a <b>limited number of scholarships</b> are awarded each year, and they can be <b>partial or full</b>. Aid is only available to students who apply by the <b>Feb 15 priority deadline</b>, so if cost is a barrier, apply by then and say yes to the financial assistance question on the form. Don't rule this out over the price without asking.",
    url:"https://global.lehigh.edu/igli"},
+  {id:"mite",name:"My Introduction to Engineering (MITE)",org:"UT Austin \u00b7 Cockrell School of Engineering",d:"2027-02-28",grades:[11],cost:["fee"],costLabel:"Costs $500",where:["texas"],loc:"Austin, TX",fields:["stem"],flags:[],
+   blurb:"Five days of hands-on engineering at UT Austin. It costs $500, and you only pay if you get in.",
+   who:"Current juniors who <b>live in the United States</b> \u2014 there's no state restriction and no citizenship requirement listed on the page, though it's worth confirming. UT especially encourages students who have faced socioeconomic challenges or had limited access to engineering and STEM classes.",
+   get:"Five days living at UT Austin \u2014 a team engineering project, hands-on labs, time with engineering students and faculty, and an admissions presentation. Two sessions: <b>June 13\u201317</b> or <b>July 25\u201329, 2027</b>.",
+   need:"Applications close Feb 28, 2027 at 11:59 PM Central and <b>late applications are not accepted</b>. You pay the $500 only after you're accepted.",
+   warn:"This one <b>costs $500</b> and travel to Austin isn't included. Before you rule it out, <b>ask the program whether they can help</b> \u2014 and check the three McCombs programs at UT first, because those are free and two of them are the same week.",
+   url:"https://cockrell.utexas.edu/connect/k-12-outreach/mite/"},
   {id:"caminos",name:"Caminos al Futuro",org:"George Washington University · Cisneros Institute",d:"2027-02-28",grades:[11],cost:["free"],costLabel:"Free",where:["out"],loc:"Washington, DC",fields:["law","leadership"],flags:["anystatus","latino","nogpa","travel"],
    blurb:"Three weeks at George Washington University for 3 college credits. Open to any immigration status.",
    who:"Juniors who live in the U.S. — <b>any citizenship or immigration status</b>. You must be able to take a college-level course in English, and you have to be <b>under 18 on the last day of the program</b>. There's no GPA minimum.",
@@ -535,12 +544,46 @@
    get:"A free coding camp in June, July or August 2027, in one of nine cities or online.",
    need:"Applications open in February 2027 — set a reminder.",
    warn:"",url:"https://www.kodewithklossy.com/camp"},
-  {id:"rstem",name:"R-STEM Summer Programs",org:"Rice University",dateLabel:"Opens February",grades:[9,10,11],cost:["free","paid"],costLabel:"Free · one option pays",where:["houston","texas"],loc:"Houston, TX",fields:["stem","tech","health"],flags:[],
-   blurb:"Several free programs at Rice, including a paid digital health program for 9th and 10th graders.",
-   who:"Houston-area students, mostly grades 9 through 11.",
-   get:"Several options at Rice, including a <b>paid</b> digital health program for 9th and 10th graders, PULSE for rising 10th and 11th graders, and BYTE! engineering with Arduino.",
-   need:"Summer registration reopens in February 2027. Each program has its own page and requirements.",
-   warn:"",url:"https://research.rice.edu/rstem"},
+  {id:"rice-care",name:"CARE \u2014 Climate Action & Resilience Education",org:"Rice University \u00b7 Center for STEM Engagement",dateLabel:"Opens February",grades:[9,10,11,12],cost:[],costLabel:"Price not published \u00b7 likely paid",where:["houston","texas"],loc:"Houston, TX",fields:["stem"],flags:[],
+   blurb:"Seven weeks of environmental training, built specifically for Houston-area high school students.",
+   who:"Houston-area high school students. Rice doesn't post a grade range for this one \u2014 ask when registration opens.",
+   get:"Seven weeks of climate and environmental resilience training at Rice. It is the longest program Rice runs for high schoolers, and the only one written specifically for students from this city.",
+   need:"Summer registration reopens in February 2027.",
+   warn:"Rice <b>does not publish a price</b> for this program, but its sister program BYTE! costs <b>$699 for one week</b> \u2014 so budget for a real cost rather than assuming it is free. <b>Ask about scholarships before you register</b>: at Rice, registering first can disqualify you from aid. Email stem@rice.edu.",
+   url:"https://research.rice.edu/rstem/programs/k-12-students-parents"},
+  {id:"rice-pulse",name:"PULSE \u2014 Sensors & Electronics",org:"Rice University \u00b7 Center for STEM Engagement",dateLabel:"Opens February",grades:[10,11],cost:["free"],costLabel:"Free",where:["houston","texas"],loc:"Houston, TX",fields:["stem","tech"],flags:[],
+   blurb:"Hands-on sensors and electronics at Rice. The one Rice program confirmed free.",
+   who:"Rising 10th and 11th graders in the Houston area.",
+   get:"Practical work with learning sensors and electronics on Rice's campus. This is the only high school program Rice's STEM center explicitly describes as free.",
+   need:"Summer registration reopens in February 2027.",
+   warn:"",url:"https://research.rice.edu/rstem/programs/k-12-students-parents"},
+  {id:"rice-byte",name:"BYTE! \u2014 Building Young Tech Engineers",org:"Rice University \u00b7 Center for STEM Engagement",dateLabel:"Opens February",grades:[9,10,11,12],cost:["fee"],costLabel:"Costs $699 \u00b7 scholarships available",where:["houston","texas"],loc:"Houston, TX",fields:["tech","stem"],flags:["nogpa"],
+   blurb:"A week of Arduino and coding at Rice. It costs $699 \u2014 but scholarships exist, and you have to apply for one <b>before</b> you register.",
+   who:"Current 9th through 12th graders. <b>The widest grade range Rice offers, and the only Rice program open to seniors.</b> No coding experience needed.",
+   get:"One week at Rice, 9 a.m. to 3 p.m. Monday through Friday \u2014 coding, Arduino microcontrollers and hands-on electronic design, ending with a project you design yourself. You <b>take home an Arduino Uno and sensors</b> to keep building. Campus tours, lab visits, time with Rice engineering students, and daily lunch in the Rice cafeteria are all included.",
+   need:"Registration reopens in February 2027. Space is limited and it is <b>first come, first served</b>. In 2026 it ran June 22\u201326 at <b>$699 for the week</b> plus a $3 registration fee \u2014 expect something similar for 2027. Scholarship questions: stem@rice.edu, or Roger Ramirez at rr44@rice.edu.",
+   warn:"<b>Do not register if you want a scholarship.</b> Rice awards a limited number through a <b>separate application</b>, and if you register first you are locked out \u2014 recipients are sent a registration link only after awards are made. The 2026 scholarship deadline was <b>April 18</b>, so watch for the 2027 one in early spring. Scholarships and discount codes cannot be combined, and <b>every change after you register costs $50</b>.",
+   url:"https://research.rice.edu/rstem/byte"},
+  {id:"rice-dhwi",name:"Digital Health Workforce Initiative",org:"Rice University \u00b7 Center for STEM Engagement",dateLabel:"Opens February",grades:[9,10],cost:["paid"],costLabel:"Paid",where:["houston","texas"],loc:"Houston, TX",fields:["health","tech"],flags:[],
+   blurb:"A paid summer program in digital health for 9th and 10th graders.",
+   who:"Current 9th and 10th graders in the Houston area. <b>One of very few paid options open to underclassmen.</b>",
+   get:"Summer work in digital health at Rice. Rice describes this program as paid to students.",
+   need:"Summer registration reopens in February 2027. Rice does not post the stipend amount \u2014 ask.",
+   warn:"",url:"https://research.rice.edu/rstem/programs/k-12-students-parents"},
+  {id:"rice-bio",name:"Rice Bio Academies",org:"Rice University \u00b7 Center for STEM Engagement",dateLabel:"Opens February",grades:[9,10,11],cost:[],costLabel:"Price not published \u00b7 likely paid",where:["houston","texas"],loc:"Houston, TX",fields:["health","stem"],flags:[],
+   blurb:"Biology programming at Rice. Useful if you are pointing toward pre-health.",
+   who:"Rice lists grades 7 through 11, so 9th, 10th and 11th graders qualify.",
+   get:"Biology coursework and lab work on Rice's campus.",
+   need:"Summer registration reopens in February 2027.",
+   warn:"Rice <b>does not publish a price</b> for this program, but its sister program BYTE! costs <b>$699 for one week</b> \u2014 so budget for a real cost rather than assuming it is free. <b>Ask about scholarships before you register</b>: at Rice, registering first can disqualify you from aid. Email stem@rice.edu.",
+   url:"https://research.rice.edu/rstem/programs/k-12-students-parents"},
+  {id:"rice-arch",name:"Rice Architecture Summer Immersion",org:"Rice University \u00b7 School of Architecture",dateLabel:"Opens February",grades:[10,11],cost:[],costLabel:"Price not published \u00b7 likely paid",where:["houston","texas"],loc:"Houston, TX",fields:["stem"],flags:[],
+   blurb:"For students considering architecture school. The only design-field program on this board.",
+   who:"Current 10th and 11th graders.",
+   get:"An introduction to architecture school and the design process at Rice.",
+   need:"Summer registration reopens in February 2027.",
+   warn:"Rice <b>does not publish a price</b> for this program, but its sister program BYTE! costs <b>$699 for one week</b> \u2014 so budget for a real cost rather than assuming it is free. <b>Ask about scholarships before you register</b>: at Rice, registering first can disqualify you from aid. Email stem@rice.edu.",
+   url:"https://research.rice.edu/rstem/programs/k-12-students-parents"},
   {id:"tas-junior",name:"Texas Aerospace Scholars — Junior Experience",org:"NASA Johnson Space Center",dateLabel:"Opens next summer",grades:[10],cost:["free"],costLabel:"Free",where:["houston","texas","online"],loc:"Online + Houston, TX",fields:["stem"],flags:[],
    blurb:"A free NASA online course across your junior year and a shot at a week at Johnson Space Center.",
    who:"Texas <b>sophomores</b> — you apply in the fall of your junior year. U.S. citizens only.",
@@ -609,7 +652,7 @@
       else if(p.days===1){badge="1 day left";bhot=true;}
       else {badge=p.days+" days left";bhot=p.days<=30;}
     } else {date=p.dateLabel;badge="Not open yet";}
-    var costTag=p.cost.indexOf("fee")>-1?"t-fee":(p.cost.indexOf("free")>-1&&p.cost.length===1?"t-free":(p.cost.indexOf("paid")>-1&&p.cost.indexOf("free")<0?"t-paid":"t-free"));
+    var costTag=!p.cost.length?"t-unk":p.cost.indexOf("fee")>-1?"t-fee":(p.cost.indexOf("free")>-1&&p.cost.length===1?"t-free":(p.cost.indexOf("paid")>-1&&p.cost.indexOf("free")<0?"t-paid":"t-free"));
     var tags='<span class="tag '+costTag+'">'+p.costLabel+'</span><span class="tag t-plain">'+gradeLabel(p.grades)+'</span><span class="tag t-plain">'+p.loc+'</span>';
     p.flags.forEach(function(f){tags+='<span class="tag t-flag">'+FLAG[f]+'</span>';});
     var body='<div class="fld"><span class="h">Who can apply</span>'+p.who+'</div><div class="fld"><span class="h">What you get</span>'+p.get+'</div>';
