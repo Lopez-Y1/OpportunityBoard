@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>College Toolkit</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+color-scheme:light;
+--bg:#F6F8FB; --surface:#FFFFFF; --surface-2:#EEF2F8;
+--ink:#101A2B; --ink-2:#56627B; --line:#E1E7F0;
+--accent:#1A4FA0; --on-accent:#FFFFFF; --signal:#BE4A12;
+--free-fg:#0A6B45; --free-bg:#D7F1E4;
+--chip-bg:#E7EBF3; --chip-fg:#3A465C;
+--shadow:0 1px 2px rgba(16,26,43,.06), 0 6px 18px -12px rgba(16,26,43,.28);
+--display:'Archivo','Helvetica Neue',Arial,sans-serif;
+--body:'Inter','Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+--bg:#0B1220; --surface:#141D2F; --surface-2:#1B2538;
+--ink:#EDF1F8; --ink-2:#9BA9C0; --line:#263149;
+--accent:#86ABEA; --on-accent:#0B1220; --signal:#F28B4C;
+--free-fg:#7FDDB2; --free-bg:#12382A;
+--chip-bg:#223048; --chip-fg:#C3CFE3;
+--shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px -12px rgba(0,0,0,.7);
+color-scheme:dark;
+}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:780px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.06em;
+text-transform:uppercase;color:var(--signal);margin:0 0 10px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,6vw,3rem);
+line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.lede{font-size:1.08rem;color:var(--ink-2);margin:0 0 18px;max-width:62ch}
+.lede b{color:var(--ink)}
+.route{background:var(--surface-2);border-left:4px solid var(--signal);border-radius:10px;
+padding:12px 16px;margin:0 0 30px;font-size:.97rem}
+.bar{border-top:1px solid var(--line);padding-top:22px}
+.barlab{font-family:var(--display);font-weight:600;font-size:.76rem;letter-spacing:.07em;
+text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.pill{font-family:var(--body);font-size:.93rem;font-weight:600;color:var(--ink);
+background:var(--chip-bg);border:none;border-radius:999px;padding:9px 16px;min-height:38px;cursor:pointer;
+display:inline-flex;align-items:center;gap:7px;transition:background .15s,color .15s}
+.pill .n{font-weight:500;opacity:.65;font-size:.85em}
+.pill:hover{background:var(--line)}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.pill[aria-pressed="true"] .n{opacity:.8}
+.pill:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.hint{color:var(--ink-2);font-size:.95rem;margin:0 0 26px;min-height:1.5em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.06rem;margin:0 0 2px}
+.org{color:var(--ink-2);font-size:.88rem;margin:0 0 11px}
+.card p.d{margin:0 0 12px;color:var(--ink)}
+.who{color:var(--ink-2);font-size:.89rem;margin:0 0 13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+.chip{background:var(--chip-bg);color:var(--chip-fg);font-size:.74rem;font-weight:600;
+padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+.chip.free{background:var(--free-bg);color:var(--free-fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);
+color:var(--on-accent);text-decoration:none;font-weight:600;font-size:.93rem;
+padding:10px 17px;border-radius:10px;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.hero{background:var(--accent);color:var(--on-accent);border:none;padding:26px}
+.hero h3{font-size:1.42rem;margin-bottom:4px}
+.hero .org,.hero p.d,.hero .who{color:var(--on-accent);opacity:.93}
+.hero .btn{background:var(--on-accent);color:var(--accent)}
+.hero .chip{background:rgba(255,255,255,.18);color:var(--on-accent)}
+.note{background:var(--surface-2);border-radius:12px;padding:16px 18px;
+color:var(--ink-2);font-size:.92rem;margin-top:34px}
+a{color:var(--accent)}
+@media (max-width:520px){.wrap{padding:28px 16px 48px}.card{padding:16px}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">Free</div>
+<h1>College Toolkit</h1>
+<p class="lede">Advising, workshops and resume guides to get your applications built. <b>Everything here is free</b> and nothing has a deadline &mdash; you can use it tonight.</p>
+<div class="route"><b>Questions?</b> 11th grade &rarr; <b>Mr. Lopez</b> &nbsp;&middot;&nbsp; 12th grade &rarr; <b>Ms. Rivera</b></div>
+
+<div class="bar">
+  <p class="barlab">What do you need?</p>
+  <div class="pills" role="group" aria-label="Filter by type of help">
+    <button class="pill" data-f="all"    aria-pressed="true">Everything <span class="n"></span></button>
+    <button class="pill" data-f="advice" aria-pressed="false">1-on-1 help <span class="n"></span></button>
+    <button class="pill" data-f="resume" aria-pressed="false">Resume help <span class="n"></span></button>
+    <button class="pill" data-f="events" aria-pressed="false">Virtual events <span class="n"></span></button>
+  </div>
+  <p class="hint" id="hint"></p>
+</div>
+
+<div id="list">
+
+<div class="card hero" data-cat="advice">
+  <h3>Free 1-on-1 Advising &amp; Tutoring</h3>
+  <p class="org">UPchieve &middot; grades 9&ndash;12</p>
+  <div class="chips"><span class="chip">Free</span><span class="chip">Available 24/7</span><span class="chip">No deadline</span></div>
+  <p class="d">Get matched with a real person who helps you build a college list, write your essays and find scholarships.</p>
+  <a class="btn" href="https://upchieve.org/" target="_blank" rel="noopener">Start a session &rarr;</a>
+</div>
+
+<div class="card" data-cat="resume">
+  <h3>Resume Examples with High School Experience</h3>
+  <p class="org">University of Arizona &middot; Center for Career Readiness</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Word templates</span><span class="chip">Best starting point</span></div>
+  <p class="d">Two complete sample resumes built from exactly what you have &mdash; a part-time job, sports, and leadership roles at school &mdash; with a Word template for each one.</p>
+  <p class="who">Shows you how to make high school experience look like real experience, because it is.</p>
+  <a class="btn" href="https://career.arizona.edu/resources/early-career-resume-examples-includes-high-school-experience/" target="_blank" rel="noopener">See the examples &rarr;</a>
+</div>
+
+<div class="card" data-cat="resume">
+  <h3>Resume &amp; Cover Letter Guides</h3>
+  <p class="org">University of Chicago &middot; Career Advancement</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Cover letters too</span></div>
+  <p class="d">Sample resumes and templates across different fields, including a first-year sample for students with little work history &mdash; plus a cover letter template with a worked example.</p>
+  <p class="who">Go here when you need a cover letter, not just a resume.</p>
+  <a class="btn" href="https://careeradvancement.uchicago.edu/career-toolkit/resumes-and-cover-letters/resume-and-cover-letter-guides-and-templates/" target="_blank" rel="noopener">Open the guides &rarr;</a>
+</div>
+
+<div class="card" data-cat="resume">
+  <h3>Resume Guide</h3>
+  <p class="org">Lehigh University &middot; Career &amp; Professional Development</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Full guide</span><span class="chip">Updated 2025</span></div>
+  <p class="d">A complete resume guide you read straight through, built around writing bullet points that show what you accomplished instead of listing what you were told to do.</p>
+  <p class="who">Read this one if your bullets currently start with "Responsible for."</p>
+  <a class="btn" href="https://www.flipsnack.com/lehighcareercenter/resumes-creating-your-brand-through-your-resume/full-view.html" target="_blank" rel="noopener">Read the guide &rarr;</a>
+</div>
+
+<div class="card" data-cat="resume">
+  <h3>Resume Templates</h3>
+  <p class="org">Princeton University &middot; Center for Career Development</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Templates</span></div>
+  <p class="d">Resume templates and formatting guidance from Princeton's career office.</p>
+  <p class="who">Useful for layout and structure once you know what you want to say.</p>
+  <a class="btn" href="https://careerdevelopment.princeton.edu/resume-guide/resume-templates" target="_blank" rel="noopener">See the templates &rarr;</a>
+</div>
+
+<div class="card" data-cat="events">
+  <h3>College Application Workshops</h3>
+  <p class="org">Schoolhouse.world &middot; grades 11&ndash;12</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Live sessions</span></div>
+  <p class="d">Small live workshops run by current college students on essays, applications and financial aid. Free peer tutoring too.</p>
+  <p class="who">Some colleges accept Schoolhouse certification alongside your application.</p>
+  <a class="btn" href="https://schoolhouse.world/" target="_blank" rel="noopener">Join a workshop &rarr;</a>
+</div>
+
+<div class="card" data-cat="events">
+  <h3>Virtual Admissions &amp; Financial Aid Sessions</h3>
+  <p class="org">Duke University &middot; grades 9&ndash;12</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Year-round</span></div>
+  <p class="d">Live info sessions, a Financial Aid 101 workshop and student-led virtual tours. Ask admissions staff your questions directly.</p>
+  <p class="who">Anyone can register. A good low-pressure way to get on a college's radar early.</p>
+  <a class="btn" href="https://admissions.duke.edu/visit/" target="_blank" rel="noopener">See upcoming sessions &rarr;</a>
+</div>
+
+<div class="card" data-cat="events">
+  <h3>Penn Early Exploration Program (PEEP)</h3>
+  <p class="org">University of Pennsylvania &middot; grades 10&ndash;11</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Applications open in spring</span></div>
+  <p class="d">Virtual summer series on how selective admissions and financial aid actually work &mdash; years before you apply.</p>
+  <p class="who">Built for students who have not had much college guidance. Check the page starting in April.</p>
+  <a class="btn" href="https://admissions.upenn.edu/penn-early-exploration-program-0" target="_blank" rel="noopener">Learn more &rarr;</a>
+</div>
+
+<div class="card" data-cat="events">
+  <h3>Virtual Diverse Achievers Program</h3>
+  <p class="org">Lehigh University &middot; grade 12</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Online only</span></div>
+  <p class="d">Virtual sessions on admissions and student life for students from underrepresented backgrounds.</p>
+  <p class="who">Online only &mdash; no travel, no campus stay. Check Lehigh's page in the fall.</p>
+  <a class="btn" href="https://www1.lehigh.edu/admissions/virtual-diversity-achievers-program" target="_blank" rel="noopener">Learn more &rarr;</a>
+</div>
+
+<div class="card" data-cat="events">
+  <h3>Junior Scholars</h3>
+  <p class="org">Reed College &middot; grade 11</p>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Reopens next fall</span></div>
+  <p class="d">Virtual college-access sessions with admissions counselors and faculty, running October through April.</p>
+  <p class="who">For juniors living or attending school in the U.S. Applications closed October 15 &mdash; watch for next year's round.</p>
+  <a class="btn" href="https://www.reed.edu/admission-aid/visit/multicultural-programs/junior-scholars.html" target="_blank" rel="noopener">Learn more &rarr;</a>
+</div>
+
+</div>
+
+<div class="note">
+  Everything on this page is free and open to any student, whatever your immigration status. If a site ever asks you to pay, stop and come ask us first. &mdash; <b>Mr. Lopez</b> &amp; <b>Ms. Rivera</b>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('#list .card'));
+  var pills=[].slice.call(document.querySelectorAll('.pill'));
+  var hint=document.getElementById('hint');
+  var TEXT={
+    all:'Everything here is free and open to any student.',
+    advice:'A real person, any hour of the day.',
+    resume:'Written for students whose experience is school, work and family — not internships.',
+    events:'Join from home. No travel, nothing to pay.'
+  };
+  pills.forEach(function(p){
+    var f=p.getAttribute('data-f');
+    var n=f==='all'?cards.length:cards.filter(function(c){return c.getAttribute('data-cat')===f;}).length;
+    p.querySelector('.n').textContent=n;
+  });
+  function apply(f){
+    cards.forEach(function(c){
+      c.hidden = !(f==='all' || c.getAttribute('data-cat')===f);
+    });
+    pills.forEach(function(p){
+      p.setAttribute('aria-pressed', String(p.getAttribute('data-f')===f));
+    });
+    hint.textContent=TEXT[f]||'';
+  }
+  pills.forEach(function(p){
+    p.addEventListener('click',function(){ apply(p.getAttribute('data-f')); });
+  });
+  apply('all');
+})();
+</script>
+</body>
+</html>
