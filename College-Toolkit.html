@@ -69,6 +69,9 @@ color:var(--on-accent);text-decoration:none;font-weight:600;font-size:.93rem;
 padding:10px 17px;border-radius:10px;transition:filter .15s}
 .btn:hover{filter:brightness(1.1)}
 .btn:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.alt{background:var(--chip-bg);color:var(--ink)}
+.hero .btn.alt{background:rgba(255,255,255,.18);color:var(--on-accent)}
 .hero{background:var(--accent);color:var(--on-accent);border:none;padding:26px}
 .hero h3{font-size:1.42rem;margin-bottom:4px}
 .hero .org,.hero p.d,.hero .who{color:var(--on-accent);opacity:.93}
@@ -128,12 +131,16 @@ a{color:var(--accent)}
 </div>
 
 <div class="card" data-cat="resume">
-  <h3>Resume Guide</h3>
+  <h3>Resume Guide &amp; Template</h3>
   <p class="org">Lehigh University &middot; Career &amp; Professional Development</p>
-  <div class="chips"><span class="chip free">Free</span><span class="chip">Full guide</span><span class="chip">Updated 2025</span></div>
-  <p class="d">A complete resume guide you read straight through, built around writing bullet points that show what you accomplished instead of listing what you were told to do.</p>
-  <p class="who">Read this one if your bullets currently start with "Responsible for."</p>
-  <a class="btn" href="https://www.flipsnack.com/lehighcareercenter/resumes-creating-your-brand-through-your-resume/full-view.html" target="_blank" rel="noopener">Read the guide &rarr;</a>
+  <div class="chips"><span class="chip free">Free</span><span class="chip">Fill-in template</span><span class="chip">Full guide</span></div>
+  <p class="d">A complete guide on writing bullet points that show what you <i>accomplished</i> instead of what you were told to do &mdash; plus a blank template you can fill in.</p>
+  <p class="who">Read the guide if your bullets currently start with "Responsible for." The template opens a copy you own, so type straight into it.</p>
+  <p class="who"><b>This is a college template, so some of it will not apply to you yet.</b> <b>Delete any section or bullet that does not fit you</b> — a shorter resume beats one with empty headings on it.</p>
+  <div class="btns">
+    <a class="btn" href="https://docs.google.com/document/d/17yInOclO5376mAkF2szAZwca1ib5JPOp/copy" target="_blank" rel="noopener">Get your copy &rarr;</a>
+    <a class="btn alt" href="https://www.flipsnack.com/lehighcareercenter/resumes-creating-your-brand-through-your-resume/full-view.html" target="_blank" rel="noopener">Read the guide &rarr;</a>
+  </div>
 </div>
 
 <div class="card" data-cat="resume">
